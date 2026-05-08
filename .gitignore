@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+
+# Claude Code — local settings have hardcoded machine paths and
+# accumulated per-session permissions. Each machine builds its own.
+.claude/settings.local.json
+.claude/launch.json
+
+# Generated output — created fresh per agent, not source files
+output/
+
+# Client-specific deliverables — not part of the reusable toolkit
+Fredy Gonzalez/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# Temporary render files (written to /tmp at runtime, not tracked)
+/tmp/
+
+# Large binary artifacts produced by export scripts
+# (kept in ~/Downloads at runtime, not in the repo)
+*.pdf

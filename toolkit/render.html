@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR Template Render</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    #canvas { position: absolute; top: 0; left: 0; }
+  </style>
+</head>
+<body>
+  <div id="canvas"></div>
+
+  <script type="module">
+    import { BRAND, PLATFORMS, CARD, COVERS } from './js/theme.js';
+    import { POST_TEMPLATES, fillTemplate } from './js/posts.js';
+    import {
+      renderBusinessCardDarkFront, renderBusinessCardDarkBack,
+      renderBusinessCardLightFront, renderBusinessCardLightBack,
+      renderEmailSignature,
+      renderSocialPost,
+      renderFacebookCover, renderLinkedInBanner,
+    } from './js/renderer.js';
+
+    // Read agent data from global (injected by preview_eval before load)
+    // Or from URL hash as JSON
+    let agent = window.__AGENT__ || {};
+
+    // Try reading from hash
+    if (window.location.hash) {
+      try {
+        agent = JSON.parse(decodeURIComponent(window.location.hash.slice(1)));
+      } catch(e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const template = params.get('t') || 'welcome';
+    const platform = params.get('p') || 'instagram';
+
+    const canvas = document.getElementById('canvas');
+
+    let html = '';
+    let w = 0, h = 0;
+
+    // Business cards
+    if (template === 'card-dark-front') {
+      html = renderBusinessCardDarkFront(agent); w = CARD.width; h = CARD.height;
+    } else if (template === 'card-dark-back') {
+      html = renderBusinessCardDarkBack(agent); w = CARD.width; h = CARD.height;
+    } else if (template === 'card-light-front') {
+      html = renderBusinessCardLightFront(agent); w = CARD.width; h = CARD.height;
+    } else if (template === 'card-light-back') {
+      html = renderBusinessCardLightBack(agent); w = CARD.width; h = CARD.height;
+    }
+    // Covers
+    else if (template === 'fb-cover') {
+      html = renderFacebookCover(agent); w = COVERS.facebook.width; h = COVERS.facebook.height;
+    } else if (template === 'li-banner') {
+      html = renderLinkedInBanner(agent); w = COVERS.linkedin.width; h = COVERS.linkedin.height;
+    }
+    // Email signature
+    else if (template === 'email-sig') {
+      html = renderEmailSignature(agent); w = 600; h = 150;
+    }
+    // Social posts
+    else {
+      const post = POST_TEMPLATES.find(p => p.id === template);
+      if (post) {
+        const plat = PLATFORMS[platform] || PLATFORMS.instagram;
+        html = renderSocialPost(post, agent, platform);
+        w = plat.width; h = plat.height;
+      }
+    }
+
+    canvas.innerHTML = html;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+
+    // Signal ready
+    window.__RENDER_READY__ = true;
+    window.__RENDER_SIZE__ = { w, h };
+    document.title = `ready:${w}x${h}`;
+  </script>
+</body>
+</html>

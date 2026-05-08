@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Regency — Agent Onboarding Toolkit</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="icon" href="brand/PR-monogram-green.png" type="image/png" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <img src="brand/PR-logo-horizontal-green.png" alt="Park Regency" style="height:42px;filter:brightness(0) invert(1) brightness(0.92) sepia(0.1);" />
+    <h1>Agent Onboarding Toolkit</h1>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="app-nav">
+    <button data-view="form" class="active">Agent Profile</button>
+    <button data-view="dashboard">Marketing Package</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="app-main" id="app">
+    <!-- Content rendered by JS -->
+  </main>
+
+  <!-- App Script -->
+  <script type="module">
+    import { init } from './js/app.js';
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body>
+</html>
