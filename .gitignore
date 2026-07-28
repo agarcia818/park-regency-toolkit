@@ -9,8 +9,11 @@ __MACOSX/
 .claude/settings.local.json
 .claude/launch.json
 
-# Generated output — created fresh per agent, not source files
+# Generated output — every generator writes here (HTML, PDF, PNG proofs).
+# Regenerated from the sample-*.json inputs, so nothing here is a source file.
 output/
+agents/
+listings/
 
 # Client-specific deliverables — not part of the reusable toolkit
 Fredy Gonzalez/
@@ -26,6 +29,6 @@ venv/
 # Temporary render files (written to /tmp at runtime, not tracked)
 /tmp/
 
-# Large binary artifacts produced by export scripts
-# (kept in ~/Downloads at runtime, not in the repo)
-*.pdf
+# Transient proof copies written beside a document while rendering
+.proof-*
+.asset-*

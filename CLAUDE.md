@@ -1,137 +1,191 @@
-# Park Regency — Agent Onboarding Toolkit
+# Park Regency — Marketing Toolkit
 
 ## What This Is
-A marketing material generator for onboarding new real estate agents to Park Regency. When a new agent joins, this toolkit generates their complete branding package: business cards, social media posts, email signature, cover images, and all caption/copy text.
+A generator for Park Regency marketing material: agent onboarding packages,
+listing flyers, open-house handouts, brochures, the welcome guide, event
+promotion, and slide decks.
 
-## Brand Identity (MUST follow exactly)
+Everything is plain Python 3.9+ with no dependencies. Generators emit
+self-contained HTML; print pieces also emit a correctly-sized PDF. Chrome or
+Chromium is needed only for PDF/PNG export.
 
-### Colors
-- **Forest Green** `#37432B` — primary brand color
-- **Sage Green** `#8B907C` — secondary/muted accents
-- **Warm Cream** `#F1EBDF` — light backgrounds
-- Extended: forestDark `#2a331f`, forestLight `#4a5c3a`, sageLight `#a5a99a`, creamDark `#e4dccb`
+## Ground rules
 
-### Typography
-- Headlines: `Josefin Sans` Light/Regular, ALL CAPS, letter-spacing 0.2em
-- Body: `Cormorant Garamond` Regular
-- Brand name always: `PARK REGENCY` (all caps, wide tracking)
+1. **Never declare a color or font outside `toolkit/brand.py`.** It is the only
+   palette. If you need a new one, add a token there. Raw hex anywhere else is a
+   bug — `toolkit/lint_brand.py` fails the build on it.
+2. **Print pieces are built with `toolkit/printspec.py`,** never with pixel
+   canvases. It carries the page geometry and the ink budget.
+3. **Print stays ink-light.** See the ink budget below. Screen assets can be as
+   rich as you like; paper cannot.
+4. **The logo appears on every piece.** The linter checks.
+5. **"PARK REGENCY" is always uppercase with wide tracking.**
 
-### Logo Assets
-Located in `toolkit/brand/`:
-- `PR-monogram-green.png` — primary icon (green on white)
-- `PR-monogram-white.png` — for dark backgrounds
-- `PR-monogram-black.png` — one-color print
-- `PR-logo-stacked-green.png` — full logo stacked (green)
-- `PR-logo-stacked-white.png` — full logo stacked (for dark bg)
-- `PR-logo-horizontal-green.png` — horizontal signage layout
+## Brand tokens
 
-## Onboarding Workflow
+Defined once in `toolkit/brand.py` — read it rather than restating values here.
 
-When asked to onboard a new agent, follow these steps:
+| Token | Hex | Use |
+|---|---|---|
+| `forest` | `#37432B` | Primary — headlines, rules, logo |
+| `sage` | `#8B907C` | Secondary — captions, hairlines |
+| `cream` | `#F1EBDF` | Light backgrounds **on screen only** |
+| `gold` | `#C4A15A` | Accent rules and eyebrows |
 
-### Step 1: Collect Agent Information
-Ask for all of these fields (use AskUserQuestion with a structured form):
-- Full Name
-- Title/Role (e.g., "Luxury Property Specialist")
-- Phone number
-- Email address
-- License number (e.g., "DRE #02145678")
-- Headshot photo (file path)
-- Bio (2-3 sentences)
-- Specialties (comma-separated, e.g., "Luxury Estates, Waterfront")
-- Service Areas (e.g., "Beverly Hills, Bel Air")
-- Social media handles (Instagram, Facebook, LinkedIn)
+Also available: `forestDark`, `forestLight`, `sageDark`, `sageLight`,
+`creamDark`, `goldLight`, `white`, `black`, plus `paper` and `ink` for print
+work. `brand.tint(token, pct)` produces a legal tint of any token; the linter
+accepts tints and rejects everything else.
 
-### Step 2: Create Agent JSON
-Write the collected data to a JSON file:
-```json
-{
-  "name": "Sofia Martínez",
-  "title": "Luxury Property Specialist",
-  "phone": "(310) 555-0142",
-  "email": "sofia@parkregency.com",
-  "license": "DRE #02145678",
-  "bio": "With 12 years of experience...",
-  "specialties": "Luxury Estates, Waterfront Properties, Investment",
-  "areas": "Beverly Hills, Bel Air",
-  "instagram": "@sofia.realestate",
-  "facebook": "facebook.com/sofiarealestate",
-  "linkedin": "linkedin.com/in/sofia-martinez"
-}
-```
+**Cream is a screen color.** On white stock a full-page cream field is a flood
+fill of tan toner across every sheet. Print layouts leave the paper white and
+use `paper`.
 
-### Step 3: Run the Generator
+**Fonts:** Josefin Sans (headlines, ALL CAPS, letter-spacing 0.2em) and
+Cormorant Garamond (body). Nothing else.
+
+**Logos:** `toolkit/brand/` — monogram and stacked/horizontal lockups in green,
+white and black. `brand.load_logos()` embeds them as base64 and derives
+transparent-background variants; use `brand.LOGOS[...]`, never a file path.
+
+## Onboarding a new agent
+
+One command:
+
 ```bash
-python3 toolkit/generate.py agent.json
+python3 toolkit/onboard.py                            # prompts for each field
+python3 toolkit/onboard.py --from agents/sofia.json   # non-interactive
+python3 toolkit/onboard.py --from agents/sofia.json --brochure
 ```
 
-This produces a complete output folder:
+It writes the agent JSON, generates the package, runs the brand check, and
+prints what to open. Fields: `name`, `title`, `phone`, `email`, `license`,
+`headshot` (image path, optional — falls back to an initial monogram), `bio`,
+`specialties`, `areas`, `instagram`, `facebook`, `linkedin`. See
+`sample-agent.json`.
+
+To run the generator directly:
+
+```bash
+python3 toolkit/generate.py agent.json [output-dir]
+echo '{"name":"..."}' | python3 toolkit/generate.py -
+```
+
+### What it produces — 30 files
+
 ```
 output/[Agent-Name]/
-├── business-cards/
-│   ├── card-dark-front.html       (1050×600, forest green)
-│   ├── card-dark-back.html        (1050×600, logo centered)
-│   ├── card-light-front.html      (1050×600, cream)
-│   └── card-light-back.html       (1050×600, logo centered)
-├── social-posts/
-│   └── instagram/
-│       ├── 01-welcome-instagram.html          (1080×1080)
-│       ├── 02-introduction-instagram.html
-│       ├── 03-why-pr-instagram.html
-│       ├── 04-expertise-instagram.html
-│       ├── 05-area-spotlight-instagram.html
-│       ├── 06-just-listed-instagram.html
-│       ├── 07-open-house-instagram.html
-│       ├── 08-sold-instagram.html
-│       ├── 09-testimonial-instagram.html
-│       └── 10-market-update-instagram.html
-├── covers/
-│   ├── fb-cover.html              (820×312)
-│   └── li-banner.html             (1584×396)
-├── email-signature/
-│   └── signature.html             (paste into Gmail/Outlook)
-└── captions-and-copy.md           (all 10 captions + hashtags + schedule)
+├── index.html                      overview page: every asset, scaled previews
+├── business-cards/                 4 files, 1126×676 (3.5×2in + 0.125in bleed, crop marks)
+│   ├── card-dark-front.html   card-dark-back.html
+│   └── card-light-front.html  card-light-back.html
+├── social-posts/instagram/         21 posts, 1080×1080
+│   └── 01-welcome … 21-commitment
+├── covers/                         fb-cover.html (820×312), li-banner.html (1584×396)
+├── email-signature/signature.html  paste into Gmail/Outlook
+└── captions-and-copy.md            all 21 captions, hashtags, posting schedule
 ```
 
-Every HTML file is **self-contained** — no server needed. Logos are base64-embedded, fonts load from Google Fonts CDN. Open any file in Chrome and it renders at exact export dimensions.
+The 21 posts are defined in `POST_RENDERERS` / `POST_TITLES` near the bottom of
+`toolkit/generate.py` — that registry is the source of truth for what exists.
+Posts 6–10 (Just Listed, Open House, Sold, Testimonial, Market Update) are
+reusable templates the agent refills for each listing.
 
-### Step 4: Review with User
-Open a few key templates in Chrome for the user to review:
+## Print pieces
+
+All take JSON, emit HTML + a true Letter PDF, and default to the ink-light
+`office` profile.
+
 ```bash
-open -a "Google Chrome" "output/[Agent-Name]/social-posts/instagram/01-welcome-instagram.html"
-open -a "Google Chrome" "output/[Agent-Name]/business-cards/card-dark-front.html"
+python3 toolkit/generate_listing_flyer.py sample-listing.json
+python3 toolkit/generate_open_house.py sample-listing.json      # handout + sign-in sheet
+python3 toolkit/generate_brochure.py sample-agent.json          # tri-fold
+python3 toolkit/generate_welcome_guide.py                       # 12-page company guide
+python3 toolkit/generate_event.py sample-event.json             # flyer + IG story + post
+python3 toolkit/generate_deck.py sample-deck.json               # 16:9 slides
 ```
 
-### Step 5: Export to PNG (if needed)
-For PNG export, the user can:
-- Right-click the rendered page in Chrome → "Save as Image" or use a screenshot tool
-- Use macOS screenshot (Cmd+Shift+4) to capture the exact template area
+Shared flags: `--profile office|press`, `--paper letter|letter-landscape|tabloid|…`,
+`--photos embed|none`, `--no-pdf`, `-o OUTPUT_DIR`.
 
-## Template Design System
+- `office` (default) — no bleed, 0.25in unprintable margin respected, no crop
+  marks. For the in-house printers.
+- `press` — 0.125in bleed and crop marks, for a commercial print shop.
 
-### 10 Social Media Posts
-| # | Post | Background | Voice | Purpose |
-|---|------|-----------|-------|---------|
-| 1 | Welcome to the Team | Cream | Company | Company introduces the new agent |
-| 2 | Agent Introduction | Forest Green | Agent | Agent announces they've joined |
-| 3 | Why I Chose Park Regency | Forest Green | Agent | Quote post about values |
-| 4 | My Expertise | Cream | Agent | Specialties + areas list |
-| 5 | Market Area Spotlight | Sage Green | Agent | Neighborhood feature |
-| 6 | Just Listed | Forest Green | Agent | Reusable listing template |
-| 7 | Open House | Cream | Agent | Reusable event template |
-| 8 | Sold | Forest Green | Agent | Reusable sold template |
-| 9 | Client Testimonial | Cream | Client | Reusable review template |
-| 10 | Market Update | Forest Green | Agent | Monthly stats template |
+The welcome guide and deck also take `--style`: `print` (ink-light) or `rich`
+(heavier color, for screen and email).
 
-### Architecture
-- `toolkit/generate.py` — Main Python generator (standalone, no dependencies)
-- `toolkit/brand/` — Logo PNG files (embedded as base64 in output)
-- `toolkit/js/` — Original JS template modules (reference/alternate rendering)
-- `brand-assets/` — Source AI/EPS vector files and converted PNGs
+The brochure takes `--proof` (panel labels and fold marks) and `--flip
+short|long` for your printer's duplex setting. **Always `--proof` and fold one
+before a long run** — imposition is the one thing that cannot be verified
+without paper.
 
-## Important Rules
-- NEVER deviate from the three brand colors (#37432B, #8B907C, #F1EBDF)
-- NEVER use fonts other than Josefin Sans and Cormorant Garamond
-- Logo must appear on every social post and business card
-- "PARK REGENCY" is always uppercase with wide letter-spacing
-- Maintain luxury, refined aesthetic — no flashy elements
+## Ink budget
+
+Print pieces target **≤15% coverage** (`printspec.INK_BUDGET`), measured as
+average ink weight across the sheet: white paper is 0%, solid forest green is
+76%, solid black is 100%.
+
+For reference, the previous welcome guide measured **39.7% average** across its
+12 pages — a solid green cover, interior bands of 27–55% solid green, and cream
+filling the rest. The current pieces run 1–10%.
+
+How to stay inside it:
+
+- Paper stays paper — no full-page cream or `creamDark` fields.
+- Green is structural: headline type, the logo, hairline rules, and at most one
+  reversed-out masthead band per page (`printspec.masthead`, capped at 1.25in).
+- Panels are tints, not fills — `printspec.tint_panel(html, pct=9)`.
+- Photos are placed in sized boxes, never bled. `--photos none` swaps them for
+  hairline frames when the piece is a high-volume handout.
+
+## Checking work
+
+```bash
+python3 toolkit/lint_brand.py output/                  # colors, fonts, logo
+python3 toolkit/lint_brand.py output/ --ink            # + measured ink coverage
+python3 toolkit/preview.py output/welcome-guide/       # PNG proofs, one per page
+python3 toolkit/export_png.py output/Sofia-Martinez/   # social artwork to PNG
+```
+
+The linter runs over **generated HTML**, not source, because everything is built
+with f-strings — a stray literal only shows up in the output. It exits non-zero
+on failure, so it can gate a build.
+
+`preview.py` renders what the printer will actually put down: it strips the
+on-screen page gutter and drop shadow, and works around Chrome shrinking a page
+to fit when the viewport exactly matches the content height.
+
+## Architecture
+
+| File | Role |
+|---|---|
+| `toolkit/brand.py` | Palette, fonts, logos, HTML shell, shared snippets. The single source of truth. |
+| `toolkit/printspec.py` | Paper sizes, `office`/`press` profiles, `@page` rules, ink-light primitives |
+| `toolkit/browser.py` | Chrome discovery, PDF and PNG rendering |
+| `toolkit/lint_brand.py` | Brand and ink enforcement |
+| `toolkit/generate.py` | Agent onboarding package (the 30 files above) |
+| `toolkit/generate_*.py` | One generator per print piece |
+| `toolkit/welcome_guide_content.py` | The guide's copy, as data — edit here, not in layout code |
+| `toolkit/onboard.py` | The one-command onboarding flow |
+| `toolkit/preview.py`, `export_png.py` | Proofs and raster export |
+| `toolkit/brand/` | Logo PNGs, embedded as base64 in output |
+| `brand-assets/` | Source AI/EPS vectors and PNG conversions |
+
+Everything writes to `output/` inside the repo (gitignored), never `~/Downloads`.
+
+## Adding a new piece
+
+1. Create `toolkit/generate_<thing>.py`.
+2. `import brand` and `import printspec as ps`; take colors and fonts from
+   `brand.COLORS` / `brand.FONTS` only.
+3. Build a `ps.PageSpec(paper, profile)` and compose from `ps.masthead`,
+   `ps.heading`, `ps.body_text`, `ps.eyebrow`, `ps.rule`, `ps.tint_panel`,
+   `ps.photo_box`, `ps.write_lines`, `ps.footer`.
+4. Wrap pages with `ps.page(...)` and the document with `ps.print_shell(...)`.
+5. Add the standard flags with `ps.add_print_args(parser)` and write output via
+   `ps.render_document(...)`.
+6. Run `python3 toolkit/lint_brand.py output/... --ink` before calling it done.
+
+Screen-only assets (social, covers, signatures) use `brand.html_shell` with a
+fixed pixel canvas instead of `printspec`.

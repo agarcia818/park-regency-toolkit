@@ -1,0 +1,84 @@
+{
+  "title": "Seller Seminar",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Selling Your Home",
+      "subtitle": "What the market is doing, and what it means for you",
+      "footer": "Presented by Park Regency"
+    },
+    {
+      "kind": "agenda",
+      "eyebrow": "Today",
+      "title": "What We'll Cover",
+      "items": [
+        "Where the market actually is",
+        "What your home is worth today",
+        "Preparing to list",
+        "How we market a property",
+        "Offers, negotiation and escrow",
+        "Questions"
+      ]
+    },
+    {
+      "kind": "people",
+      "eyebrow": "Your Team",
+      "title": "Who You'll Be Working With",
+      "people": [
+        {
+          "name": "Fredy Gonzalez",
+          "role": "Listing Specialist",
+          "bio": "Two decades in the San Fernando Valley, with a focus on getting sellers to the strongest possible position before the first showing."
+        },
+        {
+          "name": "Ken Engeron",
+          "role": "VP of Marketing",
+          "bio": "Leads the in-house marketing department — every listing gets professional design, print and distribution."
+        },
+        {
+          "name": "Patrick Pace",
+          "role": "Chief Financial Officer",
+          "bio": "Guides sellers through the financial side, from net-proceeds planning to reinvestment strategy."
+        }
+      ]
+    },
+    {
+      "kind": "stats",
+      "eyebrow": "The Numbers",
+      "title": "Why It Matters Who Lists It",
+      "body": "Presentation is not cosmetic. It determines how many buyers walk through the door in the first ten days, and that determines your price.",
+      "stats": [
+        { "value": "50+", "label": "Years in business" },
+        { "value": "2M+", "label": "Pieces marketed annually" },
+        { "value": "In-House", "label": "Design, print and postage" }
+      ]
+    },
+    {
+      "kind": "points",
+      "eyebrow": "Preparation",
+      "title": "Before We List",
+      "columns": 2,
+      "items": [
+        { "title": "Pricing Strategy", "body": "A defensible number built from comparable sales, current inventory and buyer behavior — not a guess." },
+        { "title": "Staging", "body": "Targeted work on the rooms that actually move buyers, without over-investing." },
+        { "title": "Photography", "body": "Professional photography and video, scheduled around the light." },
+        { "title": "Repairs", "body": "A short list of what pays for itself and what does not." }
+      ]
+    },
+    {
+      "kind": "quote",
+      "text": "The first ten days set the price. Everything we do before launch is about those ten days.",
+      "by": "Park Regency"
+    },
+    {
+      "kind": "cta",
+      "title": "Let's Talk",
+      "body": "No obligation — just a clear read on what your home is worth today and what the market is likely to do next.",
+      "contact": {
+        "name": "Fredy Gonzalez",
+        "phone": "(818) 555-0170",
+        "email": "fredy@parkregency.com"
+      }
+    }
+  ]
+}

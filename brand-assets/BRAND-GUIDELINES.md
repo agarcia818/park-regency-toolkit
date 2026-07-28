@@ -1,20 +1,42 @@
 # Park Regency Brand Guidelines
 
+> **The machine-readable palette is `toolkit/brand.py`.** It is what the
+> generators use and what `toolkit/lint_brand.py` enforces. This document is the
+> human-facing companion — when the two disagree, `brand.py` wins, and this file
+> should be corrected.
+
 ## Color Palette
 
-| Color Name       | Hex       | RGB              | Usage                                                    |
-|------------------|-----------|------------------|----------------------------------------------------------|
-| Forest Green     | `#37432B` | 55, 67, 43       | Primary brand color. Logo, headers, dark backgrounds     |
-| Sage Green       | `#8B907C` | 139, 144, 124    | Secondary/muted. Accents, borders, subtle text           |
-| Warm Cream       | `#F1EBDF` | 241, 235, 223    | Light backgrounds, cards, contrast against greens        |
-| Pure White       | `#FFFFFF` | 255, 255, 255    | Clean backgrounds, reverse logo applications             |
-| Pure Black       | `#000000` | 0, 0, 0          | One-color print applications only                        |
+| Color Name       | Token        | Hex       | RGB              | Usage                                                    |
+|------------------|--------------|-----------|------------------|----------------------------------------------------------|
+| Forest Green     | `forest`     | `#37432B` | 55, 67, 43       | Primary brand color. Logo, headers, dark backgrounds     |
+| Sage Green       | `sage`       | `#8B907C` | 139, 144, 124    | Secondary/muted. Accents, borders, subtle text           |
+| Warm Cream       | `cream`      | `#F1EBDF` | 241, 235, 223    | Light backgrounds — **screen only**, see below           |
+| Antique Gold     | `gold`       | `#C4A15A` | 196, 161, 90     | Accent rules, eyebrows, pull-quote marks                 |
+| Pure White       | `white`      | `#FFFFFF` | 255, 255, 255    | Clean backgrounds, reverse logo applications             |
+| Pure Black       | `black`      | `#000000` | 0, 0, 0          | One-color print applications only                        |
+
+Extended tokens — `forestDark`, `forestLight`, `sageDark`, `sageLight`,
+`creamDark`, `goldLight` — plus `paper` and `ink` for print work. Tints of any
+token are legal and are produced with `brand.tint(token, pct)`; arbitrary hex is
+not.
 
 ### Color Pairing Rules
 - **Primary combo**: Forest Green (#37432B) on Warm Cream (#F1EBDF) - luxury, warmth
 - **Reverse combo**: Warm Cream or White on Forest Green - bold, dramatic
 - **Muted combo**: Sage Green (#8B907C) on Warm Cream - subtle, understated
 - **Never**: Sage on Forest (low contrast), bright colors, gradients
+
+### Print vs. Screen
+
+Cream is a **screen** background. On white stock, a full-page cream field is a
+flood fill of tan toner on every sheet — the single most expensive habit in the
+old templates.
+
+On paper: leave the sheet white, use green for headline type, hairline rules and
+the logo, allow at most one reversed-out band per page, and make panels tints
+rather than solid fills. Print pieces target ≤15% ink coverage; see the ink
+budget section of `CLAUDE.md`.
 
 ---
 
