@@ -123,8 +123,10 @@ def signin_sheet(listing: dict, spec: ps.PageSpec, rows: int = 14,
     agent = listing.get("agent", {})
     oh = listing.get("open_house") or {}
 
-    headers = [("Name", 2.05), ("Phone", 1.35), ("Email", 2.15),
-               ("Agent?", 0.72), ("Pre-approved?", 0.95)]
+    # Widths total the 8.0in safe area. "Pre-Approved" needs room for one line —
+    # wrapped, it collides with the rule beneath the header row.
+    headers = [("Name", 2.10), ("Phone", 1.40), ("Email", 2.30),
+               ("Agent?", 0.80), ("Pre-Approved", 1.40)]
     head_html = "".join(
         f'<div style="width:{w}in;flex-shrink:0;font-family:{FONTS["headline"]};'
         f'font-size:7.5pt;font-weight:400;letter-spacing:0.20em;text-transform:uppercase;'

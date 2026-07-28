@@ -330,8 +330,11 @@ def footer(agent: dict = None, *, note: str = "") -> str:
     hairline, no fill.
     """
     agent = agent or {}
+    # Name, phone, email only. The licence number is long enough to push the line
+    # past the available width and get truncated mid-number, which looks worse
+    # than omitting it — pieces that must show it place it in the body.
     bits = [b for b in (agent.get("name"), agent.get("phone"),
-                        agent.get("email"), agent.get("license")) if b]
+                        agent.get("email")) if b]
     logo = brand.LOGOS.get("horizontalGreenTransp", "")
 
     # The horizontal logo already carries the wordmark, so setting the company
