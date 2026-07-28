@@ -11,6 +11,7 @@ macOS `sips`, so nothing could run anywhere but one laptop. This finds whatever
 Chrome or Chromium is installed, on any platform.
 """
 
+import itertools
 import os
 import shutil
 import subprocess
@@ -155,6 +156,9 @@ def screenshot_asset(html_path, out_png, width: int, height: int,
                             scale=scale, chrome=chrome, wait_ms=wait_ms)
 
 
+_render_seq = itertools.count()
+
+
 def _render_with_css(html_path, out_png, width, height, css, *,
                      scale=1, chrome=None, wait_ms=1200, prefix="asset"):
     html_path = Path(html_path)
@@ -162,7 +166,11 @@ def _render_with_css(html_path, out_png, width, height, css, *,
     patched = (html.replace("</head>", f"<style>{css}</style></head>", 1)
                if "</head>" in html else html + f"<style>{css}</style>")
 
-    tmp_html = html_path.with_name(f".{prefix}-{html_path.name}")
+    # Unique per call: measuring a 12-page document renders it 12 times, and a
+    # lint and a preview can run against the same file at once. A shared name
+    # means one run deletes the file another is still reading.
+    tag = f"{os.getpid()}-{next(_render_seq)}"
+    tmp_html = html_path.with_name(f".{prefix}-{tag}-{html_path.name}")
     try:
         tmp_html.write_text(patched, encoding="utf-8")
         screenshot(tmp_html, out_png, width, height + VIEWPORT_HEADROOM,
