@@ -95,8 +95,9 @@ Two profiles:
 - **`press`** — adds 0.125in bleed and crop marks for jobs going to a commercial
   print shop: `--profile press`.
 
-Print pieces are built ink-light and run at roughly 1–10% toner coverage. See
-the ink budget section in `CLAUDE.md` for how that is maintained and measured.
+Print pieces are built ink-light. The welcome guide went from 39.7% average
+toner coverage to 1.9%; flyers and handouts run 1–2%. See the ink budget section
+in `CLAUDE.md` for how that is maintained and measured.
 
 **Before a long tri-fold run,** print one proof and fold it:
 

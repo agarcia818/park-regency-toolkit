@@ -126,9 +126,16 @@ Print pieces target **≤15% coverage** (`printspec.INK_BUDGET`), measured as
 average ink weight across the sheet: white paper is 0%, solid forest green is
 76%, solid black is 100%.
 
-For reference, the previous welcome guide measured **39.7% average** across its
-12 pages — a solid green cover, interior bands of 27–55% solid green, and cream
-filling the rest. The current pieces run 1–10%.
+Measured, same 12-page welcome guide, same method:
+
+| | Old guide | Rebuilt guide |
+|---|---|---|
+| Mean coverage | 39.7% | **1.9%** |
+| Worst page | 72.0% | 3.1% |
+
+Other pieces: listing flyer 2.2%, open-house handout 1.8%, sign-in sheet 1.2%,
+tri-fold brochure 0.5%. Figures are for the design itself; an embedded property
+photo adds its own coverage, which is the point of a listing flyer.
 
 How to stay inside it:
 
