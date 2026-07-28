@@ -1,0 +1,9 @@
+# Park Regency Toolkit
+#
+# The generators are pure standard-library Python 3.9+ — no install needed to
+# create HTML or PDFs. Chrome or Chromium must be on the machine for PDF and PNG
+# export; browser.py finds it, or set CHROME_PATH.
+#
+# Nothing below is required for normal use. Listed for the optional extras only.
+
+# (no runtime dependencies)

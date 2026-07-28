@@ -1,82 +1,125 @@
 # Park Regency — Marketing Toolkit Setup
 
-Clone this repo and open the folder in **Claude Code**. The `CLAUDE.md` file
-loads automatically every session, giving Claude the full Park Regency brand
-system, color palette, logo locations, and workflow — no re-explaining needed.
+Clone this repo and open the folder in **Claude Code**. `CLAUDE.md` loads
+automatically each session, so the brand system and workflow don't need
+re-explaining.
 
 ---
 
 ## Requirements
 
-Python 3.9+ (macOS ships with it) plus two libraries:
+**Python 3.9+.** That's it — the generators use only the standard library, so
+there is nothing to `pip install`.
+
+**Chrome or Chromium** is needed to export PDFs and PNGs. The toolkit finds it
+automatically on macOS, Linux and Windows; if it's somewhere unusual, set
+`CHROME_PATH`. Check with:
 
 ```bash
-pip3 install Pillow PyMuPDF
+python3 toolkit/browser.py
 ```
 
-Google Chrome must be installed (used for headless HTML→PNG rendering).
+---
+
+## Quick start
+
+**Onboard a new agent** — one command, start to finish:
+
+```bash
+python3 toolkit/onboard.py
+```
+
+It prompts for the agent's details, writes `agents/<name>.json`, generates all
+30 files, runs the brand check, and tells you what to open. Already have a JSON?
+
+```bash
+python3 toolkit/onboard.py --from agents/sofia.json --brochure
+```
+
+**Make a listing flyer:**
+
+```bash
+cp sample-listing.json listings/1247-beverly-grove.json   # edit it
+python3 toolkit/generate_listing_flyer.py listings/1247-beverly-grove.json
+```
+
+**Print an open house:**
+
+```bash
+python3 toolkit/generate_open_house.py listings/1247-beverly-grove.json
+```
+
+Both write HTML and a print-ready PDF into `output/`.
 
 ---
 
 ## What's in this repo
 
 | Path | Purpose |
-|------|---------|
-| `CLAUDE.md` | Brand spec + agent workflow instructions loaded by Claude Code |
-| `toolkit/generate.py` | Agent onboarding package generator (business cards, social posts, etc.) |
-| `toolkit/generate_welcome_guide.py` | 12-page agent Welcome Guide generator |
-| `toolkit/preview_welcome_guide.py` | Single-scroll preview of all Welcome Guide pages |
-| `toolkit/generate_seller_seminar.py` | Seller seminar slide deck generator |
-| `toolkit/preview_seller_seminar.py` | Single-scroll preview of seminar slides |
-| `toolkit/export_seller_seminar_pdf.py` | Export seminar slides to PDF |
-| `toolkit/brand/` | Logo PNGs used by all generators (base64-embedded in output) |
-| `brand-assets/` | Source AI/EPS vector files + converted PNGs |
-| `sample-agent.json` | Template for agent onboarding data |
+|---|---|
+| `CLAUDE.md` | Brand system and workflow, loaded by Claude Code |
+| `toolkit/brand.py` | The palette, fonts and logos — the single source of truth |
+| `toolkit/printspec.py` | Page geometry, print profiles, ink-light components |
+| `toolkit/browser.py` | Chrome discovery, PDF/PNG rendering |
+| `toolkit/lint_brand.py` | Brand + ink-coverage enforcement |
+| `toolkit/onboard.py` | One-command agent onboarding |
+| `toolkit/generate.py` | Agent package: cards, 21 social posts, covers, signature, captions |
+| `toolkit/generate_listing_flyer.py` | 8.5×11 property flyer |
+| `toolkit/generate_open_house.py` | Open-house handout + sign-in sheet |
+| `toolkit/generate_brochure.py` | Tri-fold brochure |
+| `toolkit/generate_welcome_guide.py` | 12-page company welcome guide |
+| `toolkit/generate_event.py` | Event flyer + Instagram story and post |
+| `toolkit/generate_deck.py` | 16:9 slide deck |
+| `toolkit/preview.py` | PNG proofs of print pieces, one per page |
+| `toolkit/export_png.py` | Social artwork and cards to PNG |
+| `toolkit/brand/` | Logo PNGs, base64-embedded into output |
+| `brand-assets/` | Source AI/EPS vectors and PNG conversions |
+| `sample-*.json` | Template inputs for each generator |
+
+Generated work lands in `output/`, which is gitignored.
 
 ---
 
-## Quick start
+## Printing
 
-**Onboard a new agent:**
+Print pieces come out as PDFs at a real page size — 8.5×11in for flyers and the
+guide, 11×8.5in for the tri-fold — so they print without touching the scaling
+settings in the print dialog. Choose **Actual Size** (not "Fit to page") and
+they will land correctly.
+
+Two profiles:
+
+- **`office`** (default) — designed for the in-house printers. No bleed, and
+  nothing within 0.25in of the sheet edge, because office lasers cannot image
+  there.
+- **`press`** — adds 0.125in bleed and crop marks for jobs going to a commercial
+  print shop: `--profile press`.
+
+Print pieces are built ink-light. The welcome guide went from 39.7% average
+toner coverage to 1.9%; flyers and handouts run 1–2%. See the ink budget section
+in `CLAUDE.md` for how that is maintained and measured.
+
+**Before a long tri-fold run,** print one proof and fold it:
+
 ```bash
-# 1. Copy the template and fill in the agent's info
-cp sample-agent.json agents/jane-doe.json
-# edit jane-doe.json
-
-# 2. Run the generator
-python3 toolkit/generate.py agents/jane-doe.json
-
-# 3. Open the output folder in Chrome
-open output/Jane-Doe/index.html
+python3 toolkit/generate_brochure.py sample-agent.json --proof
 ```
 
-**Generate or update the Welcome Guide:**
-```bash
-python3 toolkit/generate_welcome_guide.py
-python3 toolkit/preview_welcome_guide.py
-open ~/Downloads/park-regency-welcome-guide/_preview.html
-```
-
-**Generate a seller seminar:**
-```bash
-python3 toolkit/generate_seller_seminar.py
-python3 toolkit/preview_seller_seminar.py
-open ~/Downloads/park-regency-fredy-seminar/_preview.html
-```
+That marks the fold lines and numbers the panels. Confirm they land in order,
+and that your duplex setting matches (`--flip short` by default). Imposition is
+the one thing that cannot be verified without paper.
 
 ---
 
-## Brand identity (quick reference)
+## Brand identity
 
-| Token | Hex | Use |
-|-------|-----|-----|
-| Forest Green | `#37432B` | Primary — backgrounds, headers |
-| Sage Green | `#8B907C` | Secondary — accents, captions |
-| Warm Cream | `#F1EBDF` | Light backgrounds, body areas |
-| Gold | `#C4A15A` | Accent lines, rules, highlights |
+The palette, fonts and logo rules live in `toolkit/brand.py` and are documented
+in `CLAUDE.md`. Nothing else may declare a color — `toolkit/lint_brand.py` fails
+the build on any hex that is not a brand token or a tint of one:
 
-**Fonts:** Josefin Sans (headlines, all-caps) · Cormorant Garamond (body, italic)
+```bash
+python3 toolkit/lint_brand.py output/
+python3 toolkit/lint_brand.py output/ --ink     # also measures toner coverage
+```
 
-All generated HTML files are **self-contained** — logos are base64-embedded,
-fonts load from Google Fonts CDN. Open any file in Chrome and it renders at
-exact export dimensions. Internet required only for fonts.
+Run it before anything goes out the door.
