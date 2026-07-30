@@ -29,6 +29,9 @@ Google Chrome must be installed (used for headless HTML→PNG rendering).
 | `toolkit/generate_seller_seminar.py` | Seller seminar slide deck generator |
 | `toolkit/preview_seller_seminar.py` | Single-scroll preview of seminar slides |
 | `toolkit/export_seller_seminar_pdf.py` | Export seminar slides to PDF |
+| `toolkit/generate_market_snapshot.py` | Two-page neighborhood market snapshot mailer |
+| `toolkit/export_market_snapshot.py` | Export mailer pages to 300-DPI PNGs |
+| `toolkit/agents/` | Per-agent photography (headshots, neighborhood maps) |
 | `toolkit/brand/` | Logo PNGs used by all generators (base64-embedded in output) |
 | `brand-assets/` | Source AI/EPS vector files + converted PNGs |
 | `sample-agent.json` | Template for agent onboarding data |
@@ -63,6 +66,18 @@ python3 toolkit/generate_seller_seminar.py
 python3 toolkit/preview_seller_seminar.py
 open ~/Downloads/park-regency-fredy-seminar/_preview.html
 ```
+
+**Generate a neighborhood market snapshot mailer:**
+```bash
+# Everything on the page comes from the JSON — stats, comps, map pins, copy
+python3 toolkit/generate_market_snapshot.py market-snapshot-jorge-yupari.json
+python3 toolkit/export_market_snapshot.py          # 2550x3300 PNGs, 300 DPI
+open ~/Downloads/park-regency-market-snapshot/Jorge-Yupari/page-1-market-snapshot.html
+```
+
+To start a new farming piece, copy `market-snapshot-jorge-yupari.json`, swap in
+that month's numbers and comps, and re-run. Map pin coordinates are percentages
+of the map artwork, so they stay registered to the streets at any page size.
 
 ---
 

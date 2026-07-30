@@ -1,0 +1,81 @@
+{
+  "agent": {
+    "name": "Jorge Yupari",
+    "title": "Realtor®",
+    "phone": "(818) 235-4243",
+    "email": "jorgeyupari@yahoo.com",
+    "license": "Lic. CalDRE #01489111",
+    "headshot": "toolkit/agents/jorge-yupari/headshot.jpg",
+    "spanish_badge": "Hablo Español",
+    "spanish_note": "Le atiendo en español — con gusto."
+  },
+
+  "neighborhood": "Canyon Country",
+  "region": "Santa Clarita Valley",
+  "period": "June 2026",
+  "segment": "Single Family Homes",
+
+  "headline": {
+    "question": "Thinking of Buying or Selling?",
+    "subhead": "Here is what is happening in your {neighborhood} neighborhood."
+  },
+
+  "snapshot": {
+    "hero": {
+      "label": "Median Sale Price",
+      "sublabel": "Single Family Homes",
+      "value": "$880,000",
+      "change": "-2%",
+      "direction": "down"
+    },
+    "secondary": [
+      { "label": "Residential Property\nMedian Sale Price", "value": "$815,000", "change": "-2%", "direction": "down" },
+      { "label": "Condominiums\nMedian Sale Price",        "value": "$577,000", "change": "+5%", "direction": "up" }
+    ],
+    "counts": [
+      { "label": "New Listings",   "value": "235", "change": "-10%", "direction": "down" },
+      { "label": "Active Listings","value": "560", "change": "-23%", "direction": "down" },
+      { "label": "Pending Sales",  "value": "137", "change": "-23%", "direction": "down" },
+      { "label": "Closed Sales",   "value": "159", "change": "-9%",  "direction": "down" }
+    ],
+    "figures": [
+      { "label": "Year-to-Date Sales Volume", "value": "$0.87", "unit": "Billion", "change": "+1%",     "direction": "up" },
+      { "label": "Average Days on Market",    "value": "33",    "unit": "Days",    "change": "-1 day",  "direction": "down" },
+      { "label": "Months of Inventory",       "value": "3.5",   "unit": "Months",  "change": "",        "direction": "" }
+    ],
+    "source": "Southland Regional Association of REALTORS®",
+    "disclaimer": "These numbers reflect only residential properties compared year-over-year (YOY). Market Snapshot information is derived from all available data share partner information accessible through CRMLS and may not represent complete activity in the Santa Clarita Valley."
+  },
+
+  "cash_offer": {
+    "eyebrow": "For Canyon Country Homeowners",
+    "title": "Guaranteed Cash Offer",
+    "body": "Prefer certainty over showings? I can bring you a guaranteed cash offer on your home — then show you, side by side, what the same home could bring on the open market. Review both, take your time, and choose the one that suits you.",
+    "points": ["No repairs or staging", "No open houses", "Close on the date you pick"],
+    "cta": "Call {phone} for your no-obligation offer",
+    "spanish": "Oferta en efectivo garantizada. Pregúnteme — le atiendo en español."
+  },
+
+  "comps": {
+    "period_from": "04-27-26",
+    "period_to": "07-22-26",
+    "columns": ["Address", "Beds", "Baths", "SqFt", "List Price", "Sold Price"],
+    "rows": [
+      { "n": 1, "address": "19239 Pleasantdale St", "beds": "4", "baths": "2", "sqft": "1,144", "list": "$699,950", "sold": "$699,950", "pin": { "x": 8.8,  "y": 58.7 } },
+      { "n": 2, "address": "18631 Kimbrough St",   "beds": "4", "baths": "2", "sqft": "1,260", "list": "$679,900", "sold": "$715,000", "pin": { "x": 96.1, "y": 12.6 } },
+      { "n": 3, "address": "19230 Nearbrook St",   "beds": "4", "baths": "2", "sqft": "1,619", "list": "$730,000", "sold": "$749,000", "pin": { "x": 5.8,  "y": 20.2 } },
+      { "n": 4, "address": "18846 Vicci St",       "beds": "",  "baths": "3", "sqft": "1,595", "list": "$769,000", "sold": "$757,740", "pin": { "x": 64.5, "y": 90.5 } }
+    ],
+    "disclaimer": "If your property is currently listed please disregard. Based on information from the Southland Regional Association of REALTORS® (alternatively, from the So/Cal Regional MLS) for the period of {from} to {to}. Represents activity of all brokers."
+  },
+
+  "map": {
+    "image": "toolkit/agents/jorge-yupari/map-canyon-country.jpg",
+    "caption": "Recent activity within your immediate neighborhood"
+  },
+
+  "pitch": {
+    "english": "You need the right REALTOR® to get the best price. When it is time to sell, put my proven marketing plan, my track record, and the dedicated Park Regency team of real estate professionals to work for you. Call me for a free market analysis on your home — you will be very glad you did.",
+    "spanish": "¿Piensa vender su casa? Llámeme para un análisis de mercado gratuito, sin compromiso. Hablo español."
+  }
+}
