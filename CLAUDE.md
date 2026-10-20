@@ -5,16 +5,21 @@ A marketing material generator for onboarding new real estate agents to Park Reg
 
 ## Brand Identity (MUST follow exactly)
 
+**Source of truth: `brand-assets/BRAND-GUIDELINES.md`** (amended 2026-09-08; parkregency.com follows it). If this summary and the guidelines disagree, the guidelines win.
+
 ### Colors
-- **Forest Green** `#37432B` — primary brand color
-- **Sage Green** `#8B907C` — secondary/muted accents
-- **Warm Cream** `#F1EBDF` — light backgrounds
-- Extended: forestDark `#2a331f`, forestLight `#4a5c3a`, sageLight `#a5a99a`, creamDark `#e4dccb`
+- **Forest Green** `#37432B` — primary brand color: text, headlines, logo, dark bands
+- **Warm Cream** `#F1EBDF` — light bands and cards; text on Forest
+- **White** `#FFFFFF` — the default ground on web pieces ("more white, less color")
+- **Sage Green** `#8B907C` — rules, borders, icons and dividers only. **Never text** (2.77:1 on cream fails contrast)
+- **sageDark** `#6E7363` — muted text when one is needed
+- Extended: forestDark `#2a331f`, forestLight `#4a5c3a`, sageLight `#a5a99a`, creamDark `#e4dccb` (1px hairlines)
 
 ### Typography
-- Headlines: `Josefin Sans` Light/Regular, ALL CAPS, letter-spacing 0.2em
-- Body: `Cormorant Garamond` Regular
-- Brand name always: `PARK REGENCY` (all caps, wide tracking)
+- **Display** (headlines, page titles, a person's name): `Josefin Sans` Light/ExtraLight, **sentence case as written**, almost no tracking (0.005–0.02em)
+- **Label** (eyebrows, kickers, card titles, nav, buttons; ≤4 words): `Josefin Sans`, ALL CAPS, tracking 0.18–0.30em
+- **Body**: `Cormorant Garamond` Regular (the text cut, not plain "Cormorant"), ~68 characters per line
+- Brand name: `PARK REGENCY` in caps only in the logo lockup. In running copy write "Park Regency"
 
 ### Logo Assets
 Located in `toolkit/brand/`:
@@ -130,8 +135,9 @@ For PNG export, the user can:
 - `brand-assets/` — Source AI/EPS vector files and converted PNGs
 
 ## Important Rules
-- NEVER deviate from the three brand colors (#37432B, #8B907C, #F1EBDF)
+- NEVER use colors outside the brand palette above (Forest, Cream, White, Sage, sageDark and the extended shades)
+- NEVER set text in Sage; on a Sage background, white is for large text and icons only
 - NEVER use fonts other than Josefin Sans and Cormorant Garamond
 - Logo must appear on every social post and business card
-- "PARK REGENCY" is always uppercase with wide letter-spacing
+- Caps + wide tracking is for short labels only; headlines are sentence case. "PARK REGENCY" in caps only in the logo
 - Maintain luxury, refined aesthetic — no flashy elements
